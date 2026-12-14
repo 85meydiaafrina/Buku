@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Wirausaha Bros - Peluang Usaha SMK Fase F</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Kartun 3D) & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk Efek Suara & BGM Tanpa URL Eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas untuk Unduh Sertifikat PNG -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --sky-top: #38bdf8;
+            --sky-bottom: #bae6fd;
+            --mario-red: #ef4444;
+            --mario-blue: #2563eb;
+            --coin-gold: #facc15;
+            --pipe-green: #22c55e;
+            --brick-brown: #d97706;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 75%, #4ade80 75%, #16a34a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .font-cartoon {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Gaya Tombol 3D Kartun Mario */
+        .btn-3d {
+            transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            border-radius: 1.25rem;
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        .btn-3d:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.3) !important;
+        }
+
+        .btn-red {
+            background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+            box-shadow: 0 8px 0 #991b1b, 0 12px 20px rgba(0,0,0,0.2);
+            color: white;
+            border: 3px solid #fca5a5;
+        }
+        .btn-green {
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+            box-shadow: 0 8px 0 #15803d, 0 12px 20px rgba(0,0,0,0.2);
+            color: white;
+            border: 3px solid #86efac;
+        }
+        .btn-yellow {
+            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+            box-shadow: 0 8px 0 #a16207, 0 12px 20px rgba(0,0,0,0.2);
+            color: #422006;
+            border: 3px solid #fef08a;
+        }
+        .btn-blue {
+            background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+            box-shadow: 0 8px 0 #1e40af, 0 12px 20px rgba(0,0,0,0.2);
+            color: white;
+            border: 3px solid #93c5fd;
+        }
+        .btn-purple {
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+            box-shadow: 0 8px 0 #6b21a8, 0 12px 20px rgba(0,0,0,0.2);
+            color: white;
+            border: 3px solid #e9d5ff;
+        }
+
+        /* Kartu 3D Claymorphism */
+        .card-3d {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2rem;
+            box-shadow: 
+                inset 0 -8px 0 rgba(0,0,0,0.08),
+                0 15px 30px rgba(0,0,0,0.18);
+            border: 4px solid #ffffff;
+        }
+
+        /* Animasi Awan & Elemen Alam */
+        @keyframes floatCloud {
+            0% { transform: translateX(-120px); }
+            100% { transform: translateX(110vw); }
+        }
+        .cloud-anim {
+            animation: floatCloud linear infinite;
+        }
+
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-bounce-3d {
+            animation: bounceSlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes coinSpin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        .coin-spin {
+            animation: coinSpin 2s linear infinite;
+        }
+
+        /* Blok Tanda Tanya Mario */
+        .mystery-block {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            border: 4px solid #78350f;
+            box-shadow: inset 4px 4px 0 #fef08a, 0 6px 0 #78350f;
+        }
+
+        /* Gaya Drag and Drop */
+        .draggable-item {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .draggable-item:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+        .drop-zone {
+            min-height: 110px;
+            transition: all 0.2s;
+            border: 3px dashed #94a3b8;
+        }
+        .drop-zone.drag-over {
+            background-color: #fef08a;
+            border-color: #eab308;
+            transform: scale(1.02);
+        }
+
+        /* Gaya Khusus Cetak Sertifikat */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-area, #certificate-area * {
+                visibility: visible;
+            }
+            #certificate-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between">
+
+    <!-- LATAR BELAKANG ALAM KARTUN 3D (SVG & CSS) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Matahari Kartun 3D -->
+        <div class="absolute top-6 right-8 w-24 h-24 rounded-full bg-gradient-to-br from-yellow-200 via-yellow-400 to-orange-500 shadow-[0_0_40px_#fde047] flex items-center justify-center animate-pulse">
+            <div class="w-16 h-16 rounded-full bg-yellow-300 opacity-60"></div>
+        </div>
+
+        <!-- Awan Kartun 3D -->
+        <svg class="cloud-anim absolute top-12 w-36 h-20 opacity-90" style="animation-duration: 38s;" viewBox="0 0 200 110">
+            <defs>
+                <radialGradient id="cloudGrad" cx="40%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#e0f2fe"/>
+                </radialGradient>
+            </defs>
+            <path fill="url(#cloudGrad)" d="M45,90 Q20,90 20,68 Q20,48 42,45 Q50,20 80,20 Q108,20 118,42 Q145,40 155,62 Q170,65 170,80 Q170,95 148,95 Z"/>
+        </svg>
+
+        <svg class="cloud-anim absolute top-28 w-28 h-16 opacity-85" style="animation-duration: 52s; animation-delay: -15s;" viewBox="0 0 200 110">
+            <path fill="url(#cloudGrad)" d="M45,90 Q20,90 20,68 Q20,48 42,45 Q50,20 80,20 Q108,20 118,42 Q145,40 155,62 Q170,65 170,80 Q170,95 148,95 Z"/>
+        </svg>
+
+        <!-- Bukit Hijau 3D Mario & Pipa Hijau di Bagian Bawah -->
+        <div class="absolute bottom-0 left-0 right-0 h-44 flex items-end justify-between px-4">
+            <!-- Bukit Kiri -->
+            <svg class="w-64 h-44 -ml-10" viewBox="0 0 200 150">
+                <defs>
+                    <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4ade80"/>
+                        <stop offset="100%" stop-color="#15803d"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#hillGrad)" d="M0,150 Q100,-20 200,150 Z"/>
+                <ellipse cx="85" cy="85" rx="6" ry="12" fill="#14532d"/>
+                <ellipse cx="115" cy="85" rx="6" ry="12" fill="#14532d"/>
+            </svg>
+
+            <!-- Pipa Hijau Klasik 3D -->
+            <div class="hidden md:flex flex-col items-center mr-12">
+                <div class="w-24 h-8 rounded-t-lg bg-gradient-to-r from-green-400 via-green-500 to-green-700 border-4 border-green-900 shadow-lg"></div>
+                <div class="w-20 h-20 bg-gradient-to-r from-green-400 via-green-500 to-green-700 border-x-4 border-green-900"></div>
+            </div>
+
+            <!-- Bukit Kanan -->
+            <svg class="w-72 h-48 -mr-10" viewBox="0 0 200 150">
+                <path fill="url(#hillGrad)" d="M0,150 Q100,-10 200,150 Z"/>
+                <ellipse cx="90" cy="95" rx="6" ry="12" fill="#14532d"/>
+                <ellipse cx="115" cy="95" rx="6" ry="12" fill="#14532d"/>
+            </svg>
+        </div>
+
+        <!-- Lantai Bata Tanah Mario -->
+        <div class="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-b from-amber-600 to-amber-800 border-t-4 border-green-500"></div>
+    </div>
+
+    <!-- HEADER / TOP HUD -->
+    <header class="relative z-20 w-full max-w-6xl mx-auto px-4 pt-4 flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo & Identitas Mata Pelajaran -->
+        <div class="flex items-center gap-3 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border-2 border-yellow-400">
+            <div class="w-10 h-10 rounded-xl mystery-block flex items-center justify-center text-white font-cartoon text-2xl font-bold shadow">
+                ?
+            </div>
+            <div>
+                <h1 class="text-lg md:text-xl font-bold text-red-600 leading-tight">SUPER WIRAUSAHA BROS</h1>
+                <p class="text-xs font-bold text-slate-600">PKK Kelas XI SMK • Fase F (Peluang Usaha)</p>
+            </div>
+        </div>
+
+        <!-- Status Pemain & Kontrol Audio -->
+        <div class="flex items-center gap-2 md:gap-3">
+            <!-- Info Pemain Aktif (Muncul setelah login) -->
+            <div id="player-hud" class="hidden items-center gap-3 bg-slate-900/85 text-white px-4 py-2 rounded-2xl border-2 border-yellow-400 shadow-lg">
+                <div class="flex items-center gap-1.5">
+                    <i class="fas fa-user-astronaut text-yellow-400"></i>
+                    <span id="hud-name" class="font-bold text-sm truncate max-w-[110px]">Siswa</span>
+                </div>
+                <div class="h-4 w-[2px] bg-slate-600"></div>
+                <div class="flex items-center gap-1 text-yellow-300 font-cartoon">
+                    <i class="fas fa-coins coin-spin"></i>
+                    <span id="hud-score">0</span>
+                </div>
+            </div>
+
+            <!-- Tombol Audio On/Off -->
+            <button onclick="toggleAudio()" id="audio-btn" class="btn-3d btn-yellow px-3.5 py-2.5 text-sm font-bold flex items-center gap-2" title="Suara Efek & Musik">
+                <i id="audio-icon" class="fas fa-volume-up text-lg"></i>
+                <span class="hidden sm:inline" id="audio-text">Suara: ON</span>
+            </button>
+
+            <!-- Tombol Kembali ke Menu Utama -->
+            <button onclick="showScreen('home-screen')" id="home-nav-btn" class="hidden btn-3d btn-blue px-3.5 py-2.5 text-sm font-bold flex items-center gap-2">
+                <i class="fas fa-home"></i>
+                <span class="hidden sm:inline">Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA (LAYAR DINAMIS) -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-6">
+        
+        <!-- 1. LAYAR MENU UTAMA (HOME SCREEN) -->
+        <section id="home-screen" class="w-full max-w-4xl card-3d p-6 md:p-10 text-center">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-8">
+                <!-- Karakter Kartun 3D Wirausahawan Mario (SVG 3D Stylized) -->
+                <div class="w-36 h-36 md:w-44 md:h-44 animate-bounce-3d flex-shrink-0">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl">
+                        <defs>
+                            <radialGradient id="hatGrad" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#ff6b6b"/>
+                                <stop offset="100%" stop-color="#c92a2a"/>
+                            </radialGradient>
+                            <radialGradient id="skinGrad" cx="40%" cy="35%" r="70%">
+                                <stop offset="0%" stop-color="#ffe8cc"/>
+                                <stop offset="100%" stop-color="#ffc078"/>
+                            </radialGradient>
+                            <radialGradient id="suitGrad" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#4dabf7"/>
+                                <stop offset="100%" stop-color="#1864ab"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Badan / Overall Biru 3D -->
+                        <rect x="62" y="118" width="76" height="58" rx="25" fill="url(#suitGrad)"/>
+                        <!-- Kancing Emas -->
+                        <circle cx="80" cy="138" r="7" fill="#ffd43b" stroke="#e67700" stroke-width="2"/>
+                        <circle cx="120" cy="138" r="7" fill="#ffd43b" stroke="#e67700" stroke-width="2"/>
+                        <!-- Kepala 3D -->
+                        <circle cx="100" cy="82" r="42" fill="url(#skinGrad)"/>
+                        <!-- Topi Merah 3D -->
+                        <path d="M55,70 Q55,25 100,25 Q145,25 145,70 Z" fill="url(#hatGrad)"/>
+                        <ellipse cx="105" cy="68" rx="52" ry="12" fill="#e03131"/>
+                        <!-- Emblem Topi 'W' (Wirausaha) -->
+                        <circle cx="100" cy="48" r="14" fill="#ffffff"/>
+                        <text x="100" y="54" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="18" fill="#c92a2a">W</text>
+                        <!-- Mata 3D -->
+                        <ellipse cx="86" cy="80" rx="5" ry="9" fill="#1e293b"/>
+                        <circle cx="84" cy="77" r="2" fill="#ffffff"/>
+                        <ellipse cx="114" cy="80" rx="5" ry="9" fill="#1e293b"/>
+                        <circle cx="112" cy="77" r="2" fill="#ffffff"/>
+                        <!-- Hidung Bulat 3D -->
+                        <ellipse cx="100" cy="92" rx="13" ry="10" fill="#ffa94d"/>
+                        <!-- Kumis Khas -->
+                        <path d="M76,102 Q100,115 124,102 Q115,96 100,100 Q85,96 76,102 Z" fill="#4a2c11"/>
+                    </svg>
+                </div>
+
+                <div class="text-center md:text-left">
+                    <span class="inline-block bg-yellow-300 text-amber-900 font-bold text-xs md:text-sm px-4 py-1.5 rounded-full border-2 border-amber-500 mb-3 shadow-sm">
+                        🌟 PETUALANGAN BELAJAR INTERAKTIF SMK FASE F
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-slate-800 tracking-tight mb-2">
+                        Dunia <span class="text-red-600">Peluang</span> <span class="text-blue-600">Usaha</span>
+                    </h2>
+                    <p class="text-slate-600 font-semibold text-base md:text-lg max-w-xl">
+                        Taklukkan 3 Dunia Tantangan HOTS, kumpulkan koin wirausaha, dan raih Sertifikat Kelulusan Produk Kreatif & Kewirausahaan!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid Menu Navigasi Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                <!-- Tombol Mulai Kuis (Utama) -->
+                <button onclick="openIdentityModal()" class="sm:col-span-2 lg:col-span-3 btn-3d btn-green py-4 px-6 text-xl md:text-2xl font-bold flex items-center justify-center gap-3">
+                    <i class="fas fa-play-circle text-3xl"></i>
+                    <span>MULAI PETUALANGAN KUIS</span>
+                </button>
+
+                <!-- Petunjuk Penggunaan -->
+                <button onclick="showScreen('guide-screen')" class="btn-3d btn-yellow py-3.5 px-4 text-base md:text-lg font-bold flex items-center justify-center gap-2">
+                    <i class="fas fa-book-open"></i>
+                    <span>Petunjuk</span>
+                </button>
+
+                <!-- Tujuan Pembelajaran -->
+                <button onclick="showScreen('objectives-screen')" class="btn-3d btn-blue py-3.5 px-4 text-base md:text-lg font-bold flex items-center justify-center gap-2">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Tujuan Belajar</span>
+                </button>
+
+                <!-- Daftar Pustaka -->
+                <button onclick="showScreen('references-screen')" class="btn-3d btn-purple py-3.5 px-4 text-base md:text-lg font-bold flex items-center justify-center gap-2">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Daftar Pustaka</span>
+                </button>
+
+                <!-- Profil Pengembang -->
+                <button onclick="showScreen('developer-screen')" class="sm:col-span-2 lg:col-span-3 btn-3d btn-red py-3 px-4 text-base font-bold flex items-center justify-center gap-2">
+                    <i class="fas fa-id-badge"></i>
+                    <span>Pengembang: Reska Putri Ayu</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR PETUNJUK PENGGUNAAN -->
+        <section id="guide-screen" class="hidden w-full max-w-3xl card-3d p-6 md:p-8">
+            <div class="flex items-center gap-3 mb-6 border-b-4 border-yellow-300 pb-4">
+                <div class="w-12 h-12 rounded-2xl bg-yellow-400 text-amber-900 flex items-center justify-center text-2xl shadow">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Petunjuk Penggunaan Gim</h2>
+                    <p class="text-sm font-bold text-slate-500">Panduan bermain & menyelesaikan misi wirausaha</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-slate-700 font-semibold">
+                <div class="flex items-start gap-4 bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                    <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center flex-shrink-0">1</span>
+                    <p><strong class="text-blue-700">Isi Identitas Diri:</strong> Klik tombol <em>Mulai Petualangan Kuis</em>, lalu masukkan Nama Lengkap dan Kelas kamu agar tercetak otomatis pada sertifikat akhir.</p>
+                </div>
+                <div class="flex items-start gap-4 bg-green-50 p-4 rounded-2xl border-2 border-green-200">
+                    <span class="w-8 h-8 rounded-full bg-green-600 text-white font-bold flex items-center justify-center flex-shrink-0">2</span>
+                    <p><strong class="text-green-700">Selesaikan 3 Level Dunia HOTS:</strong>
+                        <br>• <strong>Level 1 (Dunia Analisis SWOT):</strong> Soal <em>Benar atau Salah</em> berbasis studi kasus.
+                        <br>• <strong>Level 2 (Kastil Strategi Peluang):</strong> Soal <em>Pilihan Ganda Kompleks</em> (pilih lebih dari satu jawaban benar).
+                        <br>• <strong>Level 3 (Puncak Inovasi Produk):</strong> Soal interaktif <em>Tarik dan Lepas (Drag & Drop)</em>.
+                    </p>
+                </div>
+                <div class="flex items-start gap-4 bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center flex-shrink-0">3</span>
+                    <p><strong class="text-amber-700">Kumpulkan Koin & Unduh Sertifikat:</strong> Setiap jawaban tepat memberikan koin emas. Setelah menamatkan Level 3, kamu dapat langsung mengunduh atau mencetak <strong>Sertifikat Kelulusan</strong>.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <button onclick="showScreen('home-screen')" class="btn-3d btn-blue px-8 py-3 font-bold text-lg">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali ke Menu
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR TUJUAN PEMBELAJARAN -->
+        <section id="objectives-screen" class="hidden w-full max-w-3xl card-3d p-6 md:p-8">
+            <div class="flex items-center gap-3 mb-6 border-b-4 border-blue-300 pb-4">
+                <div class="w-12 h-12 rounded-2xl bg-blue-500 text-white flex items-center justify-center text-2xl shadow">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Tujuan Pembelajaran</h2>
+                    <p class="text-sm font-bold text-slate-500">Kurikulum Merdeka • Fase F Kelas XI SMK (PKK)</p>
+                </div>
+            </div>
+
+            <div class="bg-blue-50/80 p-5 rounded-2xl border-2 border-blue-200 mb-5">
+                <h3 class="font-bold text-blue-800 text-lg mb-2">Capaian Pembelajaran (Elemen Kegiatan Produksi & Kewirausahaan):</h3>
+                <p class="text-slate-700 font-semibold text-sm md:text-base leading-relaxed">
+                    Pada akhir Fase F, peserta didik mampu membaca peluang usaha dengan mengidentifikasi potensi yang ada di lingkungan internal dan eksternal SMK, serta menetapkan jenis usaha yang inovatif dan berkelanjutan.
+                </p>
+            </div>
+
+            <ul class="space-y-3 text-slate-700 font-semibold">
+                <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border-2 border-slate-200 shadow-sm">
+                    <i class="fas fa-star text-yellow-500 text-xl"></i>
+                    <span>Menganalisis peluang usaha produk barang/jasa menggunakan pendekatan <strong>Analisis SWOT</strong> secara kritis (HOTS).</span>
+                </li>
+                <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border-2 border-slate-200 shadow-sm">
+                    <i class="fas fa-star text-yellow-500 text-xl"></i>
+                    <span>Mengevaluasi faktor keberhasilan dan kegagalan wirausaha berdasarkan studi kasus nyata di era digital.</span>
+                </li>
+                <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border-2 border-slate-200 shadow-sm">
+                    <i class="fas fa-star text-yellow-500 text-xl"></i>
+                    <span>Mengklasifikasikan sumber-sumber peluang usaha (internal & eksternal) serta strategi pemanfaatan potensi lokal.</span>
+                </li>
+            </ul>
+
+            <div class="mt-6 text-center">
+                <button onclick="showScreen('home-screen')" class="btn-3d btn-blue px-8 py-3 font-bold text-lg">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali ke Menu
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. LAYAR DAFTAR PUSTAKA -->
+        <section id="references-screen" class="hidden w-full max-w-3xl card-3d p-6 md:p-8">
+            <div class="flex items-center gap-3 mb-6 border-b-4 border-purple-300 pb-4">
+                <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-2xl shadow">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Daftar Pustaka</h2>
+                    <p class="text-sm font-bold text-slate-500">Referensi Materi Produk Kreatif dan Kewirausahaan</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-slate-700 font-semibold text-sm md:text-base">
+                <div class="p-4 bg-purple-50 rounded-2xl border-2 border-purple-200">
+                    <p>Kemendikbudristek. (2022). <em>Capaian Pembelajaran Mata Pelajaran Produk Kreatif dan Kewirausahaan Fase F untuk SMK/MAK</em>. Jakarta: Badan Standar, Kurikulum, dan Asesmen Pendidikan.</p>
+                </div>
+                <div class="p-4 bg-purple-50 rounded-2xl border-2 border-purple-200">
+                    <p>Alma, Buchari. (2020). <em>Kewirausahaan untuk Mahasiswa dan Umum</em>. Bandung: Alfabeta.</p>
+                </div>
+                <div class="p-4 bg-purple-50 rounded-2xl border-2 border-purple-200">
+                    <p>Suryana. (2019). <em>Kewirausahaan: Kiat dan Proses Menuju Sukses</em>. Jakarta: Salemba Empat.</p>
+                </div>
+                <div class="p-4 bg-purple-50 rounded-2xl border-2 border-purple-200">
+                    <p>Zimmerer, T. W., & Scarborough, N. M. (2018). <em>Essentials of Entrepreneurship and Small Business Management</em>. Pearson Education.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <button onclick="showScreen('home-screen')" class="btn-3d btn-purple px-8 py-3 font-bold text-lg">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali ke Menu
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. LAYAR PROFIL PENGEMBANG -->
+        <section id="developer-screen" class="hidden w-full max-w-2xl card-3d p-6 md:p-8 text-center">
+            <div class="w-28 h-28 mx-auto mb-4 rounded-full bg-gradient-to-tr from-red-500 via-pink-500 to-yellow-400 p-1.5 shadow-xl">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-5xl text-red-500">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+            </div>
+            <span class="inline-block bg-red-100 text-red-700 font-bold text-xs px-3 py-1 rounded-full mb-2">PENGEMBANG MEDIA INTERAKTIF</span>
+            <h2 class="text-3xl font-extrabold text-slate-800 mb-1">Reska Putri Ayu</h2>
+            <p class="text-slate-600 font-bold mb-6">Pendidik & Pengembang Media Pembelajaran Kreatif SMK</p>
+
+            <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 text-left space-y-2 text-sm md:text-base font-semibold text-slate-700 mb-6">
+                <p><i class="fas fa-chalkboard-teacher text-red-500 w-6"></i> <strong>Mata Pelajaran:</strong> Produk Kreatif dan Kewirausahaan (PKK)</p>
+                <p><i class="fas fa-layer-group text-blue-500 w-6"></i> <strong>Sasaran:</strong> Peserta Didik Kelas XI SMK (Fase F)</p>
+                <p><i class="fas fa-lightbulb text-yellow-500 w-6"></i> <strong>Topik Utama:</strong> Analisis Peluang Usaha & Strategi SWOT</p>
+                <p><i class="fas fa-code text-green-500 w-6"></i> <strong>Konsep Gim:</strong> Gamifikasi Edukatif Berbasis HOTS</p>
+            </div>
+
+            <button onclick="showScreen('home-screen')" class="btn-3d btn-red px-8 py-3 font-bold text-lg">
+                <i class="fas fa-arrow-left mr-2"></i> Kembali ke Menu
+            </button>
+        </section>
+
+        <!-- 6. LAYAR PETA LEVEL (WORLD MAP MARIO) -->
+        <section id="map-screen" class="hidden w-full max-w-4xl card-3d p-6 md:p-8 text-center">
+            <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 mb-2">Peta Dunia Peluang Usaha</h2>
+            <p class="text-slate-600 font-bold mb-8">Pilih level yang terbuka untuk menaklukkan tantangan HOTS!</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- LEVEL 1 -->
+                <div id="level-card-1" class="bg-gradient-to-b from-green-100 to-green-200 p-5 rounded-3xl border-4 border-green-500 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-green-600 text-white font-cartoon text-3xl flex items-center justify-center shadow-md">
+                            1
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-green-800 bg-green-300 px-3 py-1 rounded-full">Benar / Salah</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2">Lembah Analisis SWOT</h3>
+                        <p class="text-xs font-semibold text-slate-600 mt-1 mb-4">Evaluasi pernyataan studi kasus peluang usaha secara kritis.</p>
+                    </div>
+                    <button onclick="startLevel(1)" class="btn-3d btn-green w-full py-3 font-bold text-base">
+                        <i class="fas fa-play mr-1"></i> Mainkan Level 1
+                    </button>
+                </div>
+
+                <!-- LEVEL 2 -->
+                <div id="level-card-2" class="bg-gradient-to-b from-slate-100 to-slate-200 p-5 rounded-3xl border-4 border-slate-400 shadow-lg flex flex-col justify-between opacity-75">
+                    <div>
+                        <div id="level-badge-2" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-slate-500 text-white font-cartoon text-3xl flex items-center justify-center shadow-md">
+                            <i class="fas fa-lock text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-800 bg-blue-200 px-3 py-1 rounded-full">Pilihan Ganda Kompleks</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2">Kastil Strategi Pasar</h3>
+                        <p class="text-xs font-semibold text-slate-600 mt-1 mb-4">Pilih beberapa solusi strategis yang tepat untuk wirausaha muda.</p>
+                    </div>
+                    <button id="btn-level-2" onclick="startLevel(2)" disabled class="btn-3d bg-slate-400 text-white w-full py-3 font-bold text-base cursor-not-allowed">
+                        <i class="fas fa-lock mr-1"></i> Terkunci
+                    </button>
+                </div>
+
+                <!-- LEVEL 3 -->
+                <div id="level-card-3" class="bg-gradient-to-b from-slate-100 to-slate-200 p-5 rounded-3xl border-4 border-slate-400 shadow-lg flex flex-col justify-between opacity-75">
+                    <div>
+                        <div id="level-badge-3" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-slate-500 text-white font-cartoon text-3xl flex items-center justify-center shadow-md">
+                            <i class="fas fa-lock text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-red-800 bg-red-200 px-3 py-1 rounded-full">Tarik & Lepas</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2">Puncak Matriks Peluang</h3>
+                        <p class="text-xs font-semibold text-slate-600 mt-1 mb-4">Kelompokkan studi kasus ke kategori faktor internal & eksternal.</p>
+                    </div>
+                    <button id="btn-level-3" onclick="startLevel(3)" disabled class="btn-3d bg-slate-400 text-white w-full py-3 font-bold text-base cursor-not-allowed">
+                        <i class="fas fa-lock mr-1"></i> Terkunci
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tombol Lihat Sertifikat jika sudah tamat -->
+            <div id="cert-shortcut-box" class="hidden">
+                <button onclick="showCertificate()" class="btn-3d btn-yellow px-8 py-4 text-lg font-extrabold animate-bounce">
+                    <i class="fas fa-award mr-2 text-2xl"></i> LIHAT & UNDUH SERTIFIKAT KAMU!
+                </button>
+            </div>
+        </section>
+
+        <!-- 7. LAYAR AREA BERMAIN KUIS (QUIZ ARENA) -->
+        <section id="quiz-screen" class="hidden w-full max-w-4xl card-3d p-5 md:p-8">
+            <!-- Header Progress Level -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-4 border-slate-200">
+                <div class="flex items-center gap-3">
+                    <span id="quiz-level-tag" class="bg-red-600 text-white font-cartoon px-4 py-1.5 rounded-xl text-sm md:text-base shadow">
+                        LEVEL 1
+                    </span>
+                    <span id="quiz-type-tag" class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-xl text-xs md:text-sm border border-amber-400">
+                        Benar / Salah
+                    </span>
+                </div>
+                <div class="flex items-center gap-2 font-bold text-slate-600">
+                    <span>Soal <span id="q-current">1</span> dari <span id="q-total">3</span></span>
+                </div>
+            </div>
+
+            <!-- Area Konten Soal Dinamis -->
+            <div id="question-container" class="mb-6">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+
+            <!-- Umpan Balik (Feedback) Instan -->
+            <div id="feedback-box" class="hidden mb-6 p-4 rounded-2xl border-2 font-semibold text-sm md:text-base">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+
+            <!-- Tombol Aksi Bawah -->
+            <div class="flex items-center justify-between gap-3">
+                <button onclick="showScreen('map-screen')" class="btn-3d bg-slate-200 text-slate-700 px-5 py-3 font-bold text-sm md:text-base">
+                    <i class="fas fa-map mr-1"></i> Peta Level
+                </button>
+
+                <div class="flex gap-3">
+                    <button id="submit-answer-btn" onclick="checkAnswer()" class="btn-3d btn-green px-6 md:px-8 py-3 font-bold text-base md:text-lg">
+                        <i class="fas fa-check-circle mr-2"></i> Periksa Jawaban
+                    </button>
+                    <button id="next-question-btn" onclick="nextQuestion()" class="hidden btn-3d btn-blue px-6 md:px-8 py-3 font-bold text-base md:text-lg">
+                        Lanjut <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. LAYAR SERTIFIKAT KELULUSAN -->
+        <section id="certificate-screen" class="hidden w-full max-w-4xl flex flex-col items-center">
+            <!-- Area Sertifikat yang akan dicetak / diunduh -->
+            <div id="certificate-area" class="w-full bg-white p-6 md:p-12 rounded-3xl border-[10px] border-double border-yellow-500 shadow-2xl relative overflow-hidden text-center">
+                <!-- Ornamen Sudut -->
+                <div class="absolute top-0 left-0 w-24 h-24 bg-red-600 -translate-x-12 -translate-y-12 rotate-45"></div>
+                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-600 translate-x-12 -translate-y-12 rotate-45"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-green-600 -translate-x-12 translate-y-12 rotate-45"></div>
+                <div class="absolute bottom-0 right-0 w-24 h-24 bg-yellow-400 translate-x-12 translate-y-12 rotate-45"></div>
+
+                <div class="flex justify-center items-center gap-3 mb-2">
+                    <i class="fas fa-trophy text-4xl text-yellow-500"></i>
+                    <span class="font-cartoon text-red-600 tracking-widest text-sm md:text-base font-bold uppercase">
+                        Super Wirausaha Bros • SMK Fase F
+                    </span>
+                    <i class="fas fa-trophy text-4xl text-yellow-500"></i>
+                </div>
+
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-800 font-cartoon tracking-wide mb-2">
+                    SERTIFIKAT APRESIASI
+                </h2>
+                <p class="text-slate-500 font-bold text-sm md:text-base mb-6">Diberikan dengan bangga kepada:</p>
+
+                <div class="max-w-xl mx-auto border-b-4 border-slate-800 pb-2 mb-2">
+                    <h3 id="cert-student-name" class="text-2xl md:text-4xl font-extrabold text-blue-700 uppercase">
+                        NAMA PESERTA DIDIK
+                    </h3>
+                </div>
+                <p class="text-base md:text-lg font-bold text-slate-700 mb-6">
+                    Kelas: <span id="cert-student-class" class="text-red-600">XI SMK</span>
+                </p>
+
+                <p class="text-slate-600 font-semibold text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-6">
+                    Telah berhasil menaklukkan seluruh tantangan evaluasi berbasis HOTS pada gim interaktif mata pelajaran <strong>Produk Kreatif dan Kewirausahaan (PKK)</strong> materi <strong>Analisis Peluang Usaha</strong> dengan perolehan skor akhir:
+                </p>
+
+                <div class="inline-flex items-center gap-3 bg-yellow-100 border-2 border-yellow-500 px-6 py-2.5 rounded-2xl mb-8">
+                    <i class="fas fa-coins text-yellow-600 text-2xl"></i>
+                    <span class="font-cartoon text-2xl md:text-3xl font-bold text-amber-900">
+                        <span id="cert-final-score">0</span> POIN WIRAUSAHA
+                    </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between max-w-2xl mx-auto pt-4 border-t border-slate-200 text-sm font-bold text-slate-700 gap-4">
+                    <div class="text-center sm:text-left">
+                        <p class="text-slate-400 text-xs">Tanggal Penyelesaian</p>
+                        <p id="cert-date">14 Desember 2026</p>
+                    </div>
+                    <div class="text-center sm:text-right">
+                        <p class="text-slate-400 text-xs">Pengembang & Guru Pengampu</p>
+                        <p class="text-base text-slate-900 font-extrabold underline decoration-red-500 decoration-2 mt-1">Reska Putri Ayu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Unduh, Cetak & Ulangi (Tidak ikut tercetak) -->
+            <div class="no-print flex flex-wrap items-center justify-center gap-4 mt-6">
+                <button onclick="downloadCertificatePNG()" class="btn-3d btn-green px-6 py-3.5 font-bold text-base md:text-lg flex items-center gap-2">
+                    <i class="fas fa-download"></i> Unduh Gambar (PNG)
+                </button>
+                <button onclick="window.print()" class="btn-3d btn-blue px-6 py-3.5 font-bold text-base md:text-lg flex items-center gap-2">
+                    <i class="fas fa-print"></i> Cetak / Simpan PDF
+                </button>
+                <button onclick="showScreen('home-screen')" class="btn-3d btn-yellow px-6 py-3.5 font-bold text-base md:text-lg flex items-center gap-2">
+                    <i class="fas fa-home"></i> Menu Utama
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL INPUT IDENTITAS SISWA (SEBELUM MULAI) -->
+    <div id="identity-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md card-3d p-6 md:p-8 text-center animate-bounce-3d" style="animation-iteration-count: 1; animation-duration: 0.4s;">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl mystery-block flex items-center justify-center text-white font-cartoon text-3xl">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-800 mb-1">Registrasi Pemain</h3>
+            <p class="text-sm font-semibold text-slate-500 mb-5">Masukkan identitasmu untuk memulai petualangan & pencetakan sertifikat.</p>
+
+            <form onsubmit="submitIdentity(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+                    <input type="text" id="input-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none font-bold text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Kelas / Kompetensi Keahlian</label>
+                    <input type="text" id="input-class" required placeholder="Contoh: XI RPL 1 / XI AKL 2" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none font-bold text-slate-800">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeIdentityModal()" class="btn-3d bg-slate-200 text-slate-700 w-1/3 py-3 font-bold">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn-3d btn-green w-2/3 py-3 font-bold text-lg">
+                        Gas Mulai! <i class="fas fa-rocket ml-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- KOTAK PESAN KUSTOM (PENGGANTI ALERT) -->
+    <div id="custom-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-6 py-3.5 rounded-2xl shadow-2xl border-2 border-yellow-400 font-bold text-sm md:text-base flex items-center gap-3">
+        <i id="toast-icon" class="fas fa-info-circle text-yellow-400 text-xl"></i>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- FOOTER KREDIT -->
+    <footer class="relative z-10 text-center py-3 text-xs md:text-sm font-bold text-white drop-shadow">
+        © 2026 Super Wirausaha Bros • Dikembangkan oleh <span class="underline">Reska Putri Ayu</span> • SMK Fase F
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT INTERAKTIF & AUDIO TONE.JS -->
+    <script>
+        // ==========================================
+        // 1. SISTEM AUDIO SINTETIS (TONE.JS)
+        // ==========================================
+        let audioEnabled = true;
+        let synth = null;
+
+        async function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                await Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            initAudio().then(() => {
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'coin') {
+                    // Suara Koin Mario (B5 -> E6)
+                    synth.triggerAttackRelease("B5", "16n", now);
+                    synth.triggerAttackRelease("E6", "8n", now + 0.08);
+                } else if (type === 'wrong') {
+                    // Suara Salah
+                    synth.triggerAttackRelease("G3", "16n", now);
+                    synth.triggerAttackRelease("C3", "8n", now + 0.12);
+                } else if (type === 'win') {
+                    // Fanfare Kemenangan Level
+                    const notes = ["C5", "E5", "G5", "C6"];
+                    notes.forEach((n, i) => synth.triggerAttackRelease(n, "16n", now + i * 0.1));
+                }
+            }).catch(() => {});
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('audio-icon');
+            const text = document.getElementById('audio-text');
+            if (audioEnabled) {
+                icon.className = 'fas fa-volume-up text-lg';
+                text.textContent = 'Suara: ON';
+                playSound('coin');
+            } else {
+                icon.className = 'fas fa-volume-mute text-lg text-red-600';
+                text.textContent = 'Suara: OFF';
+            }
+        }
+
+        // ==========================================
+        // 2. DATA BANK SOAL HOTS (PKK PELUANG USAHA)
+        // ==========================================
+        const quizData = {
+            // LEVEL 1: BENAR ATAU SALAH (HOTS STUDI KASUS)
+            1: {
+                title: "LEVEL 1: Lembah Analisis SWOT",
+                typeLabel: "Benar atau Salah (HOTS)",
+                questions: [
+                    {
+                        type: "tf",
+                        caseText: "Studi Kasus: Siswa jurusan Tata Boga SMK menemukan bahwa di sekitar sekolah banyak karyawan kantor yang membutuhkan sarapan sehat cepat saji, namun sekolah belum memiliki kantin khusus sarapan pagi.",
+                        question: "Berdasarkan analisis SWOT, tingginya kebutuhan sarapan sehat karyawan kantor di luar lingkungan sekolah dikategorikan sebagai kekuatan internal (Strength) bagi tim wirausaha siswa.",
+                        correct: false,
+                        explanation: "Salah! Kebutuhan konsumen dan kondisi pasar di luar organisasi merupakan faktor eksternal yang menguntungkan, sehingga termasuk ke dalam kategori Peluang (Opportunity), bukan Kekuatan (Strength)."
+                    },
+                    {
+                        type: "tf",
+                        caseText: "Studi Kasus: Sebuah usaha sablon kaos kreatif milik siswa SMK mengalami penurunan omzet karena munculnya pesaing baru yang menawarkan harga lebih murah dengan teknologi cetak DTF terbaru.",
+                        question: "Langkah strategis paling tepat dalam menghadapi ancaman (Threat) tersebut adalah melakukan diferensiasi desain eksklusif dan meningkatkan kualitas pelayanan purnajual daripada sekadar perang harga yang merusak margin laba.",
+                        correct: true,
+                        explanation: "Benar! Dalam strategi kewirausahaan HOTS, menghadapi pesaing berharga murah lebih efektif dengan menciptakan nilai tambah (value proposition) dan diferensiasi produk."
+                    },
+                    {
+                        type: "tf",
+                        caseText: "Studi Kasus: Rina memiliki keterampilan desain grafis di atas rata-rata, tetapi modal uangnya sangat terbatas untuk membuka percetakan fisik.",
+                        question: "Rina tetap dapat mengeksekusi peluang usaha jasa desain konten media sosial secara dropship/pre-order karena peluang usaha yang baik tidak selalu bergantung pada besarnya modal awal, melainkan ketepatan membaca kebutuhan pasar.",
+                        correct: true,
+                        explanation: "Benar! Keterampilan (skill) adalah modal intelektual utama. Model bisnis pre-order atau jasa digital meminimalkan risiko modal finansial."
+                    }
+                ]
+            },
+
+            // LEVEL 2: PILIHAN GANDA KOMPLEKS (JAWABAN LEBIH DARI SATU)
+            2: {
+                title: "LEVEL 2: Kastil Strategi Pasar",
+                typeLabel: "Pilihan Ganda Kompleks (Pilih Semua yang Benar)",
+                questions: [
+                    {
+                        type: "mc_complex",
+                        caseText: "Studi Kasus: Di daerah wisata dekat SMK Nusantara, banyak limbah tempurung kelapa yang belum dimanfaatkan secara optimal oleh warga sekitar.",
+                        question: "Manakah dua (2) tindakan analisis peluang usaha berbasis potensi lokal dan ekonomi sirkular yang paling tepat dilakukan siswa?",
+                        options: [
+                            { id: "A", text: "Mengolah tempurung kelapa menjadi kerajinan lampu hias bernilai ekspor dan briket arang ramah lingkungan." },
+                            { id: "B", text: "Membeli seluruh tempurung kelapa warga lalu menimbunnya tanpa riset pasar terlebih dahulu." },
+                            { id: "C", text: "Melakukan survei preferensi wisatawan dan membuat prototipe produk suvenir khas daerah." },
+                            { id: "D", text: "Meniru persis produk kerajinan dari daerah lain tanpa menyesuaikan ciri khas lokal." }
+                        ],
+                        correct: ["A", "C"],
+                        explanation: "Tepat! Mengolah limbah menjadi produk bernilai tambah (A) dan melakukan riset pasar/prototyping (C) adalah langkah sistematis menciptakan peluang usaha berkelanjutan."
+                    },
+                    {
+                        type: "mc_complex",
+                        caseText: "Studi Kasus: Tim wirausaha SMK jurusan RPL membuat aplikasi kasir sederhana untuk UMKM warung makan, namun banyak pemilik warung enggan memakai karena merasa kesulitan mengoperasikannya.",
+                        question: "Evaluasi kegagalan adopsi produk tersebut menunjukkan perlunya perbaikan pada aspek apa saja? (Pilih 2 jawaban tepat)",
+                        options: [
+                            { id: "A", text: "Menyederhanakan antarmuka pengguna (UI/UX) agar ramah bagi pengguna pemula." },
+                            { id: "B", text: "Menaikkan harga langganan aplikasi agar terlihat lebih eksklusif dan mewah." },
+                            { id: "C", text: "Memberikan pendampingan/pelatihan singkat langsung kepada pemilik warung saat instalasi." },
+                            { id: "D", text: "Menghentikan usaha sepenuhnya karena menganggap UMKM tidak butuh teknologi." }
+                        ],
+                        correct: ["A", "C"],
+                        explanation: "Hebat! Kegagalan penetrasi pasar sering terjadi karena produk kurang user-friendly. Menyederhanakan UX (A) dan memberi edukasi pengguna (C) adalah solusi wirausaha adaptif."
+                    }
+                ]
+            },
+
+            // LEVEL 3: TARIK DAN LEPAS (DRAG & DROP ANALISIS MATRIKS)
+            3: {
+                title: "LEVEL 3: Puncak Matriks Peluang",
+                typeLabel: "Tarik & Lepas (Klasifikasi Analisis SWOT)",
+                questions: [
+                    {
+                        type: "dnd",
+                        question: "Tarik dan lepaskan setiap pernyataan studi kasus usaha ke dalam kotak kategori Analisis SWOT yang tepat!",
+                        items: [
+                            { id: "item1", text: "Tim siswa memiliki sertifikat kompetensi desain produk", target: "internal" },
+                            { id: "item2", text: "Tren belanja online melalui live streaming meningkat tajam", target: "eksternal" },
+                            { id: "item3", text: "Keterbatasan alat produksi di bengkel sekolah", target: "internal" },
+                            { id: "item4", text: "Kenaikan harga bahan baku impor secara mendadak", target: "eksternal" }
+                        ],
+                        zones: [
+                            { id: "internal", title: "Faktor INTERNAL (Strength & Weakness)", color: "bg-blue-50 border-blue-400 text-blue-900" },
+                            { id: "eksternal", title: "Faktor EKSTERNAL (Opportunity & Threat)", color: "bg-amber-50 border-amber-400 text-amber-900" }
+                        ],
+                        explanation: "Luar Biasa! Kompetensi tim dan keterbatasan alat berasal dari dalam usaha (Internal), sedangkan tren pasar dan harga bahan baku luar berasal dari luar kendali langsung usaha (Eksternal)."
+                    }
+                ]
+            }
+        };
+
+        // ==========================================
+        // 3. STATE MANAJEMEN PERMAINAN
+        // ==========================================
+        let gameState = {
+            studentName: "",
+            studentClass: "",
+            score: 0,
+            unlockedLevel: 1,
+            completedLevels: [],
+            currentLevel: 1,
+            currentQuestionIndex: 0,
+            userSelection: null, // Menyimpan jawaban user sementara
+            isAnswered: false
+        };
+
+        // ==========================================
+        // 4. NAVIGASI LAYAR & NOTIFIKASI KUSTOM
+        // ==========================================
+        function showToast(msg, iconClass = "fa-info-circle text-yellow-400") {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').className = `fas ${iconClass} text-xl`;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function showScreen(screenId) {
+            playSound('click');
+            const screens = [
+                'home-screen', 'guide-screen', 'objectives-screen',
+                'references-screen', 'developer-screen', 'map-screen',
+                'quiz-screen', 'certificate-screen'
+            ];
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            // Atur visibilitas tombol Home di header
+            const homeBtn = document.getElementById('home-nav-btn');
+            if (screenId === 'home-screen') {
+                homeBtn.classList.add('hidden');
+            } else {
+                homeBtn.classList.remove('hidden');
+            }
+
+            if (screenId === 'map-screen') {
+                updateMapUI();
+            }
+        }
+
+        // ==========================================
+        // 5. REGISTRASI IDENTITAS SISWA
+        // ==========================================
+        function openIdentityModal() {
+            playSound('click');
+            if (gameState.studentName) {
+                showScreen('map-screen');
+                return;
+            }
+            document.getElementById('identity-modal').classList.remove('hidden');
+        }
+
+        function closeIdentityModal() {
+            playSound('click');
+            document.getElementById('identity-modal').classList.add('hidden');
+        }
+
+        function submitIdentity(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('input-name').value.trim();
+            const classVal = document.getElementById('input-class').value.trim();
+
+            if (!nameVal || !classVal) {
+                showToast("Harap isi Nama dan Kelas terlebih dahulu!", "fa-exclamation-triangle text-red-400");
+                return;
+            }
+
+            gameState.studentName = nameVal;
+            gameState.studentClass = classVal;
+
+            // Update HUD
+            document.getElementById('hud-name').textContent = gameState.studentName;
+            document.getElementById('hud-score').textContent = gameState.score;
+            document.getElementById('player-hud').classList.remove('hidden');
+            document.getElementById('player-hud').classList.add('flex');
+
+            closeIdentityModal();
+            playSound('coin');
+            showToast(`Selamat datang, ${gameState.studentName}! Pilih Level 1 untuk memulai.`, "fa-star text-yellow-400");
+            showScreen('map-screen');
+        }
+
+        // ==========================================
+        // 6. PEMBARUAN PETA LEVEL
+        // ==========================================
+        function updateMapUI() {
+            [2, 3].forEach(lvl => {
+                const card = document.getElementById(`level-card-${lvl}`);
+                const badge = document.getElementById(`level-badge-${lvl}`);
+                const btn = document.getElementById(`btn-level-${lvl}`);
+
+                if (gameState.unlockedLevel >= lvl) {
+                    card.classList.remove('from-slate-100', 'to-slate-200', 'border-slate-400', 'opacity-75');
+                    if (lvl === 2) {
+                        card.classList.add('from-blue-100', 'to-blue-200', 'border-blue-500');
+                        badge.className = "w-16 h-16 mx-auto mb-3 rounded-2xl bg-blue-600 text-white font-cartoon text-3xl flex items-center justify-center shadow-md";
+                        btn.className = "btn-3d btn-blue w-full py-3 font-bold text-base";
+                    } else {
+                        card.classList.add('from-red-100', 'to-red-200', 'border-red-500');
+                        badge.className = "w-16 h-16 mx-auto mb-3 rounded-2xl bg-red-600 text-white font-cartoon text-3xl flex items-center justify-center shadow-md";
+                        btn.className = "btn-3d btn-red w-full py-3 font-bold text-base";
+                    }
+                    badge.innerHTML = lvl;
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fas fa-play mr-1"></i> Mainkan Level ${lvl}`;
+                }
+            });
+
+            // Tampilkan tombol sertifikat jika semua 3 level selesai
+            if (gameState.completedLevels.length >= 3) {
+                document.getElementById('cert-shortcut-box').classList.remove('hidden');
+            }
+        }
+
+        // ==========================================
+        // 7. MESIN KUIS INTERAKTIF (MULTI-TIPE HOTS)
+        // ==========================================
+        function startLevel(levelNum) {
+            playSound('click');
+            gameState.currentLevel = levelNum;
+            gameState.currentQuestionIndex = 0;
+            showScreen('quiz-screen');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const levelObj = quizData[gameState.currentLevel];
+            const qObj = levelObj.questions[gameState.currentQuestionIndex];
+
+            gameState.isAnswered = false;
+            gameState.userSelection = qObj.type === 'mc_complex' ? [] : (qObj.type === 'dnd' ? {} : null);
+
+            // Update Header Quiz
+            document.getElementById('quiz-level-tag').textContent = levelObj.title;
+            document.getElementById('quiz-type-tag').textContent = levelObj.typeLabel;
+            document.getElementById('q-current').textContent = gameState.currentQuestionIndex + 1;
+            document.getElementById('q-total').textContent = levelObj.questions.length;
+
+            // Reset Feedback & Tombol
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.classList.add('hidden');
+            document.getElementById('submit-answer-btn').classList.remove('hidden');
+            document.getElementById('next-question-btn').classList.add('hidden');
+
+            const container = document.getElementById('question-container');
+            let html = "";
+
+            // Tampilkan Kotak Studi Kasus jika ada
+            if (qObj.caseText) {
+                html += `
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-2xl mb-4 text-slate-700 font-semibold text-sm md:text-base shadow-sm">
+                        <i class="fas fa-lightbulb text-amber-500 mr-2"></i> ${qObj.caseText}
+                    </div>
+                `;
+            }
+
+            html += `<h3 class="text-lg md:text-xl font-extrabold text-slate-800 mb-5 leading-snug">${qObj.question}</h3>`;
+
+            // RENDER BERDASARKAN TIPE SOAL
+            if (qObj.type === 'tf') {
+                // TIPE 1: BENAR ATAU SALAH
+                html += `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button type="button" onclick="selectTF(true)" id="tf-true" class="tf-btn p-5 rounded-2xl border-4 border-slate-200 bg-white hover:border-green-400 font-extrabold text-lg text-slate-700 flex items-center justify-center gap-3 transition">
+                            <i class="fas fa-check-circle text-2xl text-green-500"></i> BENAR
+                        </button>
+                        <button type="button" onclick="selectTF(false)" id="tf-false" class="tf-btn p-5 rounded-2xl border-4 border-slate-200 bg-white hover:border-red-400 font-extrabold text-lg text-slate-700 flex items-center justify-center gap-3 transition">
+                            <i class="fas fa-times-circle text-2xl text-red-500"></i> SALAH
+                        </button>
+                    </div>
+                `;
+            } else if (qObj.type === 'mc_complex') {
+                // TIPE 2: PILIHAN GANDA KOMPLEKS
+                html += `<div class="space-y-3">`;
+                qObj.options.forEach(opt => {
+                    html += `
+                        <div onclick="toggleMCComplex('${opt.id}')" id="mc-opt-${opt.id}" class="cursor-pointer p-4 rounded-2xl border-4 border-slate-200 bg-white hover:border-blue-400 flex items-start gap-3 transition">
+                            <div id="mc-check-${opt.id}" class="w-7 h-7 rounded-lg border-2 border-slate-400 flex items-center justify-center font-bold text-white flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <span class="font-bold text-slate-700 text-sm md:text-base">${opt.id}. ${opt.text}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else if (qObj.type === 'dnd') {
+                // TIPE 3: TARIK DAN LEPAS (DRAG & DROP + TAP ALTERNATIVE UNTUK MOBILE)
+                html += `
+                    <p class="text-xs font-bold text-blue-600 mb-3"><i class="fas fa-hand-pointer mr-1"></i> Tips: Seret kartu ke kotak tujuan, atau ketuk kartu lalu ketuk kotak tujuan (ramah layar sentuh).</p>
+                    <!-- Bank Kartu Awal -->
+                    <div id="dnd-source" class="flex flex-wrap gap-2.5 p-4 bg-slate-100 rounded-2xl border-2 border-slate-300 mb-5 min-h-[70px]">
+                        ${qObj.items.map(item => `
+                            <div id="${item.id}" draggable="true" ondragstart="dragStart(event)" onclick="tapSelectItem('${item.id}')" class="draggable-item bg-white px-4 py-2.5 rounded-xl border-2 border-indigo-400 shadow font-bold text-xs md:text-sm text-slate-800">
+                                <i class="fas fa-grip-vertical text-indigo-400 mr-1.5"></i>${item.text}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Zona Drop -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${qObj.zones.map(zone => `
+                            <div id="zone-${zone.id}" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropItem(event, '${zone.id}')" onclick="tapDropZone('${zone.id}')" class="drop-zone p-4 rounded-2xl ${zone.color}">
+                                <h4 class="font-extrabold text-sm md:text-base mb-3 text-center border-b-2 border-current/20 pb-2">${zone.title}</h4>
+                                <div id="zone-content-${zone.id}" class="space-y-2 min-h-[60px]"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // --- Handler Interaksi Benar/Salah ---
+        function selectTF(val) {
+            if (gameState.isAnswered) return;
+            playSound('click');
+            gameState.userSelection = val;
+
+            document.getElementById('tf-true').className = `tf-btn p-5 rounded-2xl border-4 font-extrabold text-lg flex items-center justify-center gap-3 transition ${val === true ? 'border-green-500 bg-green-100 text-green-900 scale-[1.02]' : 'border-slate-200 bg-white text-slate-700'}`;
+            document.getElementById('tf-false').className = `tf-btn p-5 rounded-2xl border-4 font-extrabold text-lg flex items-center justify-center gap-3 transition ${val === false ? 'border-red-500 bg-red-100 text-red-900 scale-[1.02]' : 'border-slate-200 bg-white text-slate-700'}`;
+        }
+
+        // --- Handler Interaksi Pilihan Ganda Kompleks ---
+        function toggleMCComplex(optId) {
+            if (gameState.isAnswered) return;
+            playSound('click');
+            const idx = gameState.userSelection.indexOf(optId);
+            const card = document.getElementById(`mc-opt-${optId}`);
+            const box = document.getElementById(`mc-check-${optId}`);
+
+            if (idx === -1) {
+                gameState.userSelection.push(optId);
+                card.classList.add('border-blue-500', 'bg-blue-50');
+                box.classList.add('bg-blue-600', 'border-blue-600');
+            } else {
+                gameState.userSelection.splice(idx, 1);
+                card.classList.remove('border-blue-500', 'bg-blue-50');
+                box.classList.remove('bg-blue-600', 'border-blue-600');
+            }
+        }
+
+        // --- Handler Interaksi Tarik & Lepas (Mouse & Touch Tap) ---
+        let selectedTapItemId = null;
+
+        function dragStart(ev) {
+            ev.dataTransfer.setData("text/plain", ev.target.id);
+        }
+        function dragOver(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.add('drag-over');
+        }
+        function dragLeave(ev) {
+            ev.currentTarget.classList.remove('drag-over');
+        }
+        function dropItem(ev, zoneId) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('drag-over');
+            const itemId = ev.dataTransfer.getData("text/plain");
+            moveItemToZone(itemId, zoneId);
+        }
+
+        // Dukungan Tap-to-Move untuk Mobile / Tablet
+        function tapSelectItem(itemId) {
+            if (gameState.isAnswered) return;
+            playSound('click');
+            if (selectedTapItemId) {
+                const prevEl = document.getElementById(selectedTapItemId);
+                if (prevEl) prevEl.classList.remove('ring-4', 'ring-yellow-400');
+            }
+            selectedTapItemId = itemId;
+            document.getElementById(itemId).classList.add('ring-4', 'ring-yellow-400');
+        }
+
+        function tapDropZone(zoneId) {
+            if (gameState.isAnswered || !selectedTapItemId) return;
+            moveItemToZone(selectedTapItemId, zoneId);
+            const el = document.getElementById(selectedTapItemId);
+            if (el) el.classList.remove('ring-4', 'ring-yellow-400');
+            selectedTapItemId = null;
+        }
+
+        function moveItemToZone(itemId, zoneId) {
+            if (gameState.isAnswered) return;
+            const itemEl = document.getElementById(itemId);
+            const zoneContent = document.getElementById(`zone-content-${zoneId}`);
+            if (itemEl && zoneContent) {
+                playSound('click');
+                zoneContent.appendChild(itemEl);
+                gameState.userSelection[itemId] = zoneId;
+            }
+        }
+
+        // ==========================================
+        // 8. EVALUASI JAWABAN & PEMBERIAN SKOR
+        // ==========================================
+        function checkAnswer() {
+            if (gameState.isAnswered) return;
+            const levelObj = quizData[gameState.currentLevel];
+            const qObj = levelObj.questions[gameState.currentQuestionIndex];
+            let isCorrect = false;
+
+            // Validasi input kosong
+            if (qObj.type === 'tf') {
+                if (gameState.userSelection === null) {
+                    showToast("Pilih BENAR atau SALAH terlebih dahulu!", "fa-exclamation-circle text-yellow-400");
+                    return;
+                }
+                isCorrect = (gameState.userSelection === qObj.correct);
+            } else if (qObj.type === 'mc_complex') {
+                if (gameState.userSelection.length === 0) {
+                    showToast("Pilih minimal satu jawaban!", "fa-exclamation-circle text-yellow-400");
+                    return;
+                }
+                const sortedUser = [...gameState.userSelection].sort().join(',');
+                const sortedCorrect = [...qObj.correct].sort().join(',');
+                isCorrect = (sortedUser === sortedCorrect);
+            } else if (qObj.type === 'dnd') {
+                if (Object.keys(gameState.userSelection).length < qObj.items.length) {
+                    showToast("Masukkan semua kartu ke dalam kotak kategori terlebih dahulu!", "fa-exclamation-circle text-yellow-400");
+                    return;
+                }
+                isCorrect = qObj.items.every(item => gameState.userSelection[item.id] === item.target);
+            }
+
+            gameState.isAnswered = true;
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                playSound('coin');
+                const pointsEarned = gameState.currentLevel * 20;
+                gameState.score += pointsEarned;
+                document.getElementById('hud-score').textContent = gameState.score;
+
+                fbBox.className = "mb-6 p-4 rounded-2xl border-2 border-green-500 bg-green-100 text-green-900 font-semibold text-sm md:text-base";
+                fbBox.innerHTML = `<div class="font-extrabold text-lg mb-1"><i class="fas fa-coins text-yellow-600 mr-2"></i>Luar Biasa! (+${pointsEarned} Koin)</div><p>${qObj.explanation}</p>`;
+            } else {
+                playSound('wrong');
+                fbBox.className = "mb-6 p-4 rounded-2xl border-2 border-red-500 bg-red-100 text-red-900 font-semibold text-sm md:text-base";
+                fbBox.innerHTML = `<div class="font-extrabold text-lg mb-1"><i class="fas fa-times-circle text-red-600 mr-2"></i>Kurang Tepat!</div><p>${qObj.explanation}</p>`;
+            }
+
+            document.getElementById('submit-answer-btn').classList.add('hidden');
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            const levelObj = quizData[gameState.currentLevel];
+
+            if (gameState.currentQuestionIndex + 1 < levelObj.questions.length) {
+                gameState.currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                // Level Selesai!
+                playSound('win');
+                if (!gameState.completedLevels.includes(gameState.currentLevel)) {
+                    gameState.completedLevels.push(gameState.currentLevel);
+                }
+                if (gameState.currentLevel < 3) {
+                    gameState.unlockedLevel = Math.max(gameState.unlockedLevel, gameState.currentLevel + 1);
+                    showToast(`Selamat! Level ${gameState.currentLevel} Selesai. Level berikutnya terbuka!`, "fa-trophy text-yellow-400");
+                    showScreen('map-screen');
+                } else {
+                    // Semua Level Tamat -> Langsung ke Sertifikat!
+                    showToast("SELAMAT! Kamu menamatkan seluruh dunia peluang usaha!", "fa-crown text-yellow-400");
+                    showCertificate();
+                }
+            }
+        }
+
+        // ==========================================
+        // 9. GENERATOR & UNDUH SERTIFIKAT
+        // ==========================================
+        function showCertificate() {
+            document.getElementById('cert-student-name').textContent = gameState.studentName || "Peserta Didik SMK";
+            document.getElementById('cert-student-class').textContent = gameState.studentClass || "XI SMK Fase F";
+            document.getElementById('cert-final-score').textContent = gameState.score;
+
+            const today = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('cert-date').textContent = today.toLocaleDateString('id-ID', options);
+
+            showScreen('certificate-screen');
+        }
+
+        function downloadCertificatePNG() {
+            playSound('coin');
+            const certElement = document.getElementById('certificate-area');
+            showToast("Sedang memproses gambar sertifikat...", "fa-spinner fa-spin text-yellow-400");
+
+            html2canvas(certElement, { scale: 2, backgroundColor: "#ffffff" }).then(canvas => {
+                const link = document.createElement('a');
+                const safeName = (gameState.studentName || "Siswa").replace(/[^a-zA-Z0-9]/g, '_');
+                link.download = `Sertifikat_PKK_PeluangUsaha_${safeName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast("Sertifikat berhasil diunduh!", "fa-check-circle text-green-400");
+            }).catch(() => {
+                showToast("Gunakan tombol Cetak / Simpan PDF jika unduhan gambar diblokir browser.", "fa-info-circle text-yellow-400");
+            });
+        }
+    </script>
+</body>
+</html>
